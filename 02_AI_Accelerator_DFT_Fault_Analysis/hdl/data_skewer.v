@@ -9,9 +9,9 @@ module data_skewer #(
 );
 
     reg [DATA_WIDTH-1:0] delay1_r1;
-    
+
     reg [DATA_WIDTH-1:0] delay1_r2, delay2_r2;
-    
+
     reg [DATA_WIDTH-1:0] delay1_r3, delay2_r3, delay3_r3;
 
     assign out0 = in0;
@@ -23,10 +23,10 @@ module data_skewer #(
             delay1_r3 <= {DATA_WIDTH{1'b0}}; delay2_r3 <= {DATA_WIDTH{1'b0}}; delay3_r3 <= {DATA_WIDTH{1'b0}};
         end else if (en) begin
             delay1_r1 <= in1;
-            
+
             delay1_r2 <= in2;
             delay2_r2 <= delay1_r2;
-            
+
             delay1_r3 <= in3;
             delay2_r3 <= delay1_r3;
             delay3_r3 <= delay2_r3;

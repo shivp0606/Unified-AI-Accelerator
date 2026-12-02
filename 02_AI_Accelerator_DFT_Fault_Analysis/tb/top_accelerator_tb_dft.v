@@ -24,7 +24,7 @@ module top_accelerator_tb_dft;
        $dumpfile("dft_faulty_waves.vcd");
        $dumpvars(0, top_accelerator_tb_dft);
     end
-       
+
     top_accelerator #(DATA_WIDTH, ACC_WIDTH) dut (
         .clk(clk), .rst_n(rst_n), .en(en), .load_w(load_w), .scan_en(scan_en), .scan_in(scan_in), .scan_out(scan_out),
         .a0(a0), .a1(a1), .a2(a2), .a3(a3),
@@ -38,7 +38,7 @@ module top_accelerator_tb_dft;
     always #5 clk = ~clk;
 
     initial begin
-        
+
         clk = 0; rst_n = 0; en = 0; load_w = 0;
         scan_en = 0; scan_in = 0;
         a0 = 0; a1 = 0; a2 = 0; a3 = 0;
@@ -53,16 +53,16 @@ module top_accelerator_tb_dft;
         b0 = 8'd1; b1 = 8'd1; b2 = 8'd1; b3 = 8'd1; #10;
         b0 = 8'd1; b1 = 8'd1; b2 = 8'd1; b3 = 8'd1; #10;
         load_w = 0;
-        
+
         a0 = 8'd1; a1 = 8'd1; a2 = 8'd1; a3 = 8'd1; #10;
         a0 = 8'd2; a1 = 8'd2; a2 = 8'd2; a3 = 8'd2; #10;
         a0 = 8'd3; a1 = 8'd3; a2 = 8'd3; a3 = 8'd3; #10;
         a0 = 8'd4; a1 = 8'd4; a2 = 8'd4; a3 = 8'd4; #10;
-        
+
         a0 = 0; a1 = 0; a2 = 0; a3 = 0;
 
         #100;
-        
+
         $display("Simulation complete. Open waves.vcd to see the result!");
         $finish;
     end

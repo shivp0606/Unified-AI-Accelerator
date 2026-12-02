@@ -1,0 +1,7 @@
+
+# Local DFT development copy
+/02_AI_Accelerator_DFT_Fault_Analysis_SA1_Test/
+
+# Generated simulation executables
+*.vvp
+*.vcd
